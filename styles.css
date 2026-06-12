@@ -1,0 +1,159 @@
+/* ── Reset ── */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ── Base ── */
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff0f5;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    overflow: hidden;
+}
+
+/* ── Ocultar correctamente aunque .card use display flex ── */
+.card[hidden] {
+    display: none !important;
+}
+
+/* ── Tarjeta ── */
+.card {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 3rem 2.5rem;
+    max-width: 420px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 8px 40px rgba(212, 83, 126, 0.15);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.2rem;
+    animation: aparecer 0.5s ease;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ── Transición de escena ── */
+.card {
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.card.saliendo {
+    opacity: 0;
+    transform: scale(0.85) translateY(-20px);
+    pointer-events: none;
+}
+
+.card.entrando {
+    animation: brinco 0.55s cubic-bezier(0.22, 1.6, 0.36, 1) forwards;
+}
+
+@keyframes brinco {
+    0% {
+        opacity: 0;
+        transform: scale(0.5) translateY(40px);
+    }
+
+    60% {
+        opacity: 1;
+        transform: scale(1.08) translateY(-8px);
+    }
+
+    80% {
+        transform: scale(0.97) translateY(2px);
+    }
+
+    100% {
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* ── Tipografía ── */
+.emoji {
+    font-size: 52px;
+    line-height: 1;
+}
+
+h1 {
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: #2c1a22;
+}
+
+p {
+    font-size: 1rem;
+    color: #7a5060;
+    line-height: 1.6;
+}
+
+.pregunta-texto {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #d4537e;
+}
+
+.pista {
+    font-size: 0.8rem;
+    color: #c0a0b0;
+    margin-top: -0.5rem;
+}
+
+/* ── Botones ── */
+.botones {
+    display: flex;
+    gap: 14px;
+    margin-top: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.btn-si,
+.btn-no {
+    padding: 12px 28px;
+    border-radius: 50px;
+    border: none;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.2s;
+}
+
+.btn-si {
+    background: #d4537e;
+    color: #ffffff;
+}
+
+.btn-si:hover {
+    background: #bb3d67;
+    transform: scale(1.06);
+}
+
+/* El botón "No" se mueve por JS, necesita posición fija */
+.btn-no {
+    background: #000000;
+    color: #ffffff;
+    transition: font-size 0.3s;
+    /* posición inicial la pone JS */
+}
+
+.btn-no:hover {
+    background: #ebebeb;
+}
